@@ -41,7 +41,6 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
         <nav className="header-nav-links" aria-label="Navigasi Utama">
           <a href="#order-section" className="nav-link">Pilihan Paket</a>
           <a href="#rules-section" className="nav-link">Syarat Akun</a>
-          <a href="#features-section" className="nav-link">Keunggulan</a>
           <a href="#how-to-order" className="nav-link">Cara Order</a>
           <a href="#faq-section" className="nav-link">FAQ</a>
         </nav>
@@ -103,13 +102,6 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
             onClick={() => setMobileMenuOpen(false)}
           >
             Syarat Akun (18+)
-          </a>
-          <a
-            href="#features-section"
-            className="mobile-dropdown-link"
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            Keunggulan
           </a>
           <a
             href="#how-to-order"
