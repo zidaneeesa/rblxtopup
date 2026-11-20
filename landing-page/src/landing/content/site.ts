@@ -9,6 +9,7 @@ export interface RobuxPackage {
   originalPrice?: number;
   badge?: string;
   isPopular?: boolean;
+  isOutOfStock?: boolean; // Set true jika paket tertentu ini sedang habis
 }
 
 export interface PaymentMethod {
@@ -48,6 +49,12 @@ export const siteConfig = {
   adminDisplayName: "Admin WOKSSS STORE",
   operatingHours: "Buka Setiap Hari (Fast Response)",
   deliveryNote: "Proses cepat via Gamepass setelah konfirmasi pembayaran",
+
+  // ===========================================================================
+  // STATUS STOK & MAINTENANCE (Ganti isOutOfStock ke `true` jika stok habis)
+  // ===========================================================================
+  isOutOfStock: false,
+  outOfStockNotice: "Stok Robux saat ini sedang habis. Silakan chat admin via WhatsApp untuk mendapatkan antrean restock!",
 
   socialLinks: {
     whatsapp: "https://wa.me/6285141021824",

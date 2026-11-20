@@ -32,7 +32,9 @@ export default function Products() {
   const [displayName, setDisplayName] = useState("");
   const [activeTab, setActiveTab] = useState<"all" | "ecer" | "no-ecer">("all");
   const [selectedPackage, setSelectedPackage] = useState<RobuxPackage>(
-    siteConfig.packages.find((p) => p.isPopular) || siteConfig.packages[4]
+    siteConfig.packages.find((p) => p.isPopular && !p.isOutOfStock) ||
+      siteConfig.packages.find((p) => !p.isOutOfStock) ||
+      siteConfig.packages[0]
   );
   const [selectedPayment, setSelectedPayment] = useState<PaymentMethod>(
     siteConfig.paymentMethods[0]
@@ -48,6 +50,11 @@ export default function Products() {
 
   const handleCheckout = (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (siteConfig.isOutOfStock || selectedPackage.isOutOfStock) {
+      setError("Paket ini sedang habis stok. Silakan hubungi admin untuk info restock.");
+      return;
+    }
 
     if (!username.trim()) {
       setError("Username Roblox wajib diisi sebelum melanjutkan.");
@@ -103,7 +110,18 @@ export default function Products() {
         </span>
       </div>
 
-      {/* Syarat Akun 18+ Highlight Box (Sesuai Format Poster Teman) */}
+      {/* Banner Notifikasi Jika Seluruh Stok Toko Habis */}
+      {siteConfig.isOutOfStock && (
+        <div className="store-stock-alert" role="alert">
+          <AlertTriangle size={22} className="stock-alert-icon" aria-hidden="true" />
+          <div className="stock-alert-content">
+            <span className="stock-alert-title">PEMBERITAHUAN STOK: SAAT INI STOK ROBUR SEDANG HABIS</span>
+            <p className="stock-alert-desc">{siteConfig.outOfStockNotice}</p>
+          </div>
+        </div>
+      )}
+
+      {/* Syarat Akun 18+ Highlight Box */}
       <div className="account-req-banner" id="rules-section">
         <div className="req-badge-circle">18+</div>
         <div className="req-text-wrap">
@@ -249,21 +267,35 @@ export default function Products() {
           <div className="card-step-body">
             <div className="packages-card-grid" role="radiogroup" aria-label="Paket Robux">
               {filteredPackages.map((pkg) => {
-                const isSelected = selectedPackage.id === pkg.id;
+                const isItemOutOfStock = Boolean(pkg.isOutOfStock || siteConfig.isOutOfStock);
+                const isSelected = selectedPackage.id === pkg.id && !isItemOutOfStock;
+
                 return (
                   <button
                     type="button"
                     key={pkg.id}
                     role="radio"
                     aria-checked={isSelected}
-                    className={`package-item-card ${isSelected ? "is-selected" : ""}`}
-                    onClick={() => setSelectedPackage(pkg)}
+                    disabled={isItemOutOfStock}
+                    className={`package-item-card ${isSelected ? "is-selected" : ""} ${
+                      isItemOutOfStock ? "is-out-of-stock" : ""
+                    }`}
+                    onClick={() => {
+                      if (!isItemOutOfStock) {
+                        setSelectedPackage(pkg);
+                        if (error) setError(null);
+                      }
+                    }}
                   >
                     <div className="package-card-top">
                       <span className="package-category-pill">
                         {pkg.category === "ecer" ? "Ecer" : "No Ecer"}
                       </span>
-                      {pkg.badge && <span className="package-badge-tag">{pkg.badge}</span>}
+                      {isItemOutOfStock ? (
+                        <span className="package-badge-tag badge-out-of-stock">Habis</span>
+                      ) : (
+                        pkg.badge && <span className="package-badge-tag">{pkg.badge}</span>
+                      )}
                     </div>
 
                     <div className="package-item-header">
@@ -274,9 +306,19 @@ export default function Products() {
                       <span className="package-current-price">{formatRupiah(pkg.price)}</span>
                     </div>
 
-                    <div className={`package-status-indicator ${isSelected ? "selected-text" : ""}`}>
-                      <CheckCircle2 size={13} aria-hidden="true" />
-                      <span>{isSelected ? "Terpilih" : "Pilih Paket"}</span>
+                    <div
+                      className={`package-status-indicator ${isSelected ? "selected-text" : ""} ${
+                        isItemOutOfStock ? "text-out-of-stock" : ""
+                      }`}
+                    >
+                      {isItemOutOfStock ? (
+                        <span>Stok Kosong</span>
+                      ) : (
+                        <>
+                          <CheckCircle2 size={13} aria-hidden="true" />
+                          <span>{isSelected ? "Terpilih" : "Pilih Paket"}</span>
+                        </>
+                      )}
                     </div>
                   </button>
                 );
@@ -318,7 +360,7 @@ export default function Products() {
               })}
             </div>
 
-            {/* Peraturan Pembayaran Box (Wajib Sesuai Format Teman) */}
+            {/* Peraturan Pembayaran Box */}
             <div className="payment-rules-box">
               <div className="rules-header">
                 <AlertTriangle size={18} className="rules-icon" aria-hidden="true" />
@@ -351,7 +393,7 @@ export default function Products() {
             <span>Format Rincian Order WhatsApp</span>
           </div>
 
-          {/* Preview Format Chat WhatsApp persis seperti yang akan terkirim */}
+          {/* Preview Format Chat WhatsApp */}
           <div className="wa-format-preview-box">
             <div className="wa-preview-line">
               <span className="wa-key">username :</span>
@@ -384,13 +426,30 @@ export default function Products() {
             <span className="total-highlight-price">{formatRupiah(selectedPackage.price)}</span>
           </div>
 
-          <button type="submit" className="btn-wa-checkout">
-            <MessageCircle size={20} aria-hidden="true" />
-            <span>Kirim Format Order ke WhatsApp</span>
-          </button>
+          {/* Tombol Dinamis: Kirim Order jika Ready, atau Tanya Restock jika Habis */}
+          {siteConfig.isOutOfStock ? (
+            <a
+              href={`https://wa.me/${siteConfig.adminWhatsApp}?text=${encodeURIComponent(
+                "Halo Admin WOKSSS STORE, saya mau tanya kapan stok Robux ready / restock lagi ya?"
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-wa-restock"
+            >
+              <MessageCircle size={20} aria-hidden="true" />
+              <span>Tanya Jadwal Restock via WhatsApp</span>
+            </a>
+          ) : (
+            <button type="submit" className="btn-wa-checkout">
+              <MessageCircle size={20} aria-hidden="true" />
+              <span>Kirim Format Order ke WhatsApp</span>
+            </button>
+          )}
 
           <p className="summary-note-text">
-            Format di atas otomatis dibuat saat Anda menekan tombol. Anda tinggal klik tombol &quot;Kirim&quot; di WhatsApp.
+            {siteConfig.isOutOfStock
+              ? "Stok saat ini sedang kosong. Klik tombol di atas untuk menghubungi admin perihal antrean restock."
+              : "Format di atas otomatis dibuat saat Anda menekan tombol. Anda tinggal klik tombol 'Kirim' di WhatsApp."}
           </p>
         </div>
       </form>
