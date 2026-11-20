@@ -1,6 +1,6 @@
 import React from "react";
 import { siteConfig } from "../content/site";
-import { ShieldCheck, Lock, MessageCircle, QrCode, Award } from "lucide-react";
+import { ShieldCheck, Lock, MessageCircle, QrCode } from "lucide-react";
 
 export default function Features() {
   const iconMap: Record<string, React.ReactNode> = {
@@ -14,7 +14,6 @@ export default function Features() {
     <section className="info-module-section" id="features-section" aria-labelledby="features-title">
       <div className="section-title-wrap">
         <h2 id="features-title" className="module-title">
-          <Award size={20} className="title-icon" aria-hidden="true" />
           Keunggulan Layanan by woksss
         </h2>
       </div>

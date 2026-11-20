@@ -1,6 +1,6 @@
 import React from "react";
 import { siteConfig } from "../content/site";
-import { HelpCircle, MessageSquare, Headphones } from "lucide-react";
+import { MessageSquare, Headphones } from "lucide-react";
 
 export default function Contact() {
   const consultUrl = `https://wa.me/${siteConfig.adminWhatsApp}?text=${encodeURIComponent(
@@ -11,7 +11,6 @@ export default function Contact() {
     <section className="info-module-section" id="faq-section" aria-labelledby="faq-title">
       <div className="section-title-wrap">
         <h2 id="faq-title" className="module-title">
-          <HelpCircle size={20} className="title-icon" aria-hidden="true" />
           Pertanyaan Umum (FAQ)
         </h2>
       </div>

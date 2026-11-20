@@ -18,7 +18,6 @@ import {
   Wallet,
   AlertCircle,
   ReceiptText,
-  ShieldCheck,
   Maximize2,
   X,
   AlertTriangle,
@@ -102,7 +101,6 @@ export default function Products() {
     <section className="order-section" id="order-section" aria-labelledby="order-title">
       <div className="section-title-wrap">
         <h2 id="order-title" className="order-section-title">
-          <ShieldCheck size={20} className="title-icon" aria-hidden="true" />
           Form Pemesanan Robux
         </h2>
         <span className="order-section-subtitle">
