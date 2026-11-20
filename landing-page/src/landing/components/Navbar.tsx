@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { siteConfig } from "../content/site";
-import { Gamepad2, MessageCircle, Menu, X, Sun, Moon } from "lucide-react";
+import { Gamepad2, MessageCircle, Menu, X, Sun, Moon, Shield } from "lucide-react";
 
 interface NavbarProps {
   theme: "dark" | "light";
@@ -13,25 +13,29 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const waLink = `https://wa.me/${siteConfig.adminWhatsApp}?text=${encodeURIComponent(
-    "Halo Admin RbxTopup, saya ingin bertanya seputar topup Robux."
+    "Halo Admin woksss, saya ingin tanya seputar topup Robux via Username."
   )}`;
 
   return (
     <header className="site-header">
       <div className="header-container">
         {/* Brand Logo */}
-        <a href="#" className="header-brand" aria-label={`${siteConfig.name} - Beranda`}>
+        <a href="#" className="header-brand" aria-label={`${siteConfig.brandTitle} ${siteConfig.brandSubtitle} - Beranda`}>
           <div className="brand-icon-box">
             <Gamepad2 size={22} color="#ffffff" strokeWidth={2.4} aria-hidden="true" />
           </div>
-          <span className="brand-text">
-            Rbx<span className="brand-color">Topup</span>
-          </span>
+          <div className="brand-text-column">
+            <span className="brand-text">
+              Robux <span className="brand-color">by woksss</span>
+            </span>
+            <span className="brand-subtext">VIA USERNAME • 100% LEGAL</span>
+          </div>
         </a>
 
         {/* Desktop Navigation Links */}
         <nav className="header-nav-links" aria-label="Navigasi Utama">
           <a href="#order-section" className="nav-link">Pilihan Paket</a>
+          <a href="#rules-section" className="nav-link">Syarat Akun</a>
           <a href="#features-section" className="nav-link">Keunggulan</a>
           <a href="#how-to-order" className="nav-link">Cara Order</a>
           <a href="#faq-section" className="nav-link">FAQ</a>
@@ -47,9 +51,9 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
             title={theme === "dark" ? "Mode Terang" : "Mode Gelap"}
           >
             {theme === "dark" ? (
-              <Sun size={17} color="#ff7343" aria-hidden="true" />
+              <Sun size={17} color="#38bdf8" aria-hidden="true" />
             ) : (
-              <Moon size={17} color="#0f172a" aria-hidden="true" />
+              <Moon size={17} color="#1d4ed8" aria-hidden="true" />
             )}
             <span className="theme-switch-label">
               {theme === "dark" ? "Terang" : "Gelap"}
@@ -87,6 +91,13 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
             onClick={() => setMobileMenuOpen(false)}
           >
             Pilihan Paket
+          </a>
+          <a
+            href="#rules-section"
+            className="mobile-dropdown-link"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Syarat Akun (18+)
           </a>
           <a
             href="#features-section"

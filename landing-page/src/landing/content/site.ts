@@ -5,6 +5,7 @@ export interface RobuxPackage {
   name: string;
   robux: number;
   price: number;
+  category: "ecer" | "no-ecer";
   originalPrice?: number;
   badge?: string;
   isPopular?: boolean;
@@ -13,7 +14,7 @@ export interface RobuxPackage {
 export interface PaymentMethod {
   id: string;
   name: string;
-  category: "E-Wallet" | "QRIS" | "Bank Transfer";
+  category: "QRIS" | "E-Wallet";
   icon: string;
   fee: number;
 }
@@ -37,72 +38,125 @@ export interface FaqItem {
 }
 
 export const siteConfig = {
-  name: "RbxTopup",
-  brandTag: "ROBLOX TOPUP CENTER",
-  tagline: "Top Up Robux Cepat dan Aman via WhatsApp",
+  name: "woksss",
+  brandTitle: "ROBUX VIA USERNAME",
+  brandSubtitle: "by woksss",
+  tagline: "Top Up Robux Murah & Terpercaya!",
   description:
-    "Pemesanan Robux langsung diarahkan ke WhatsApp Admin dengan format otomatis. Proses legal melalui Gamepass, pembayaran via QRIS, DANA, GoPay, dan Bank.",
-  adminWhatsApp: "6281234567890", // Ganti dengan nomor WhatsApp admin tujuan (format internasional tanpa tanda plus)
-  adminDisplayName: "Admin RbxTopup",
-  operatingHours: "Buka Setiap Hari (08.00 - 22.00 WIB)",
-  deliveryNote: "Estimasi proses 5 hingga 15 menit setelah konfirmasi transfer",
+    "Pemesanan Robux via Username resmi, murah, dan terpercaya by woksss. Tanpa password akun, proses legal via Gamepass, dan pembayaran mudah melalui QRIS & semua E-Wallet.",
+  adminWhatsApp: "6285141021824", // Sesuai poster: 62851-4102-1824
+  adminDisplayName: "Admin woksss",
+  operatingHours: "Buka Setiap Hari (Fast Response)",
+  deliveryNote: "Proses cepat via Gamepass setelah konfirmasi pembayaran",
 
   socialLinks: {
-    whatsapp: "https://wa.me/6281234567890",
-    instagram: "https://instagram.com/rbxtopup",
-    tiktok: "https://tiktok.com/@rbxtopup",
-    discord: "https://discord.gg/rbxtopup",
+    whatsapp: "https://wa.me/6285141021824",
+    tiktok: "https://tiktok.com/@woksss",
+    discord: "https://discord.gg/woksss",
+  },
+
+  accountRequirement: {
+    title: "AKUN HARUS 18+",
+    description: "Akun harus berusia 18+ atau sudah tertaut dengan akun parent.",
+    minOrder: "Minimal Order 100 Robux",
+    method: "Via Username (100% Tanpa Password)",
   },
 
   notice: "PENTING: Kami tidak pernah meminta password akun Roblox Anda. Hanya butuh Username.",
 
   packages: [
-    { id: "rbx-80", name: "80 Robux", robux: 80, price: 12000, originalPrice: 15000 },
-    { id: "rbx-100", name: "100 Robux", robux: 100, price: 15000, originalPrice: 18000 },
-    { id: "rbx-400", name: "400 Robux", robux: 400, price: 58000, originalPrice: 70000, badge: "Paling Laris", isPopular: true },
-    { id: "rbx-800", name: "800 Robux", robux: 800, price: 114000, originalPrice: 135000, badge: "Hemat" },
-    { id: "rbx-1000", name: "1.000 Robux", robux: 1000, price: 140000, originalPrice: 170000 },
-    { id: "rbx-1700", name: "1.700 Robux", robux: 1700, price: 235000, originalPrice: 280000 },
-    { id: "rbx-2000", name: "2.000 Robux", robux: 2000, price: 275000, originalPrice: 320000, badge: "Paket Sultan" },
-    { id: "rbx-4500", name: "4.500 Robux", robux: 4500, price: 590000, originalPrice: 700000 },
-    { id: "rbx-10000", name: "10.000 Robux", robux: 10000, price: 1250000, originalPrice: 1500000 },
+    // === PAKET ECER ===
+    { id: "rbx-100", name: "100 Robux", robux: 100, price: 16000, category: "ecer", badge: "Min. Order" },
+    { id: "rbx-200", name: "200 Robux", robux: 200, price: 32000, category: "ecer" },
+    { id: "rbx-300", name: "300 Robux", robux: 300, price: 48000, category: "ecer" },
+    { id: "rbx-400", name: "400 Robux", robux: 400, price: 64000, category: "ecer" },
+
+    // === PAKET NO ECER ===
+    { id: "rbx-500", name: "500 Robux", robux: 500, price: 80000, category: "no-ecer", badge: "Populer", isPopular: true },
+    { id: "rbx-600", name: "600 Robux", robux: 600, price: 96000, category: "no-ecer" },
+    { id: "rbx-700", name: "700 Robux", robux: 700, price: 112000, category: "no-ecer" },
+    { id: "rbx-800", name: "800 Robux", robux: 800, price: 128000, category: "no-ecer" },
+    { id: "rbx-900", name: "900 Robux", robux: 900, price: 144000, category: "no-ecer" },
+    { id: "rbx-1000", name: "1.000 Robux", robux: 1000, price: 160000, category: "no-ecer", badge: "Paling Laris" },
+    { id: "rbx-1500", name: "1.500 Robux", robux: 1500, price: 240000, category: "no-ecer" },
+    { id: "rbx-2000", name: "2.000 Robux", robux: 2000, price: 320000, category: "no-ecer", badge: "Hemat" },
+    { id: "rbx-2500", name: "2.500 Robux", robux: 2500, price: 400000, category: "no-ecer" },
+    { id: "rbx-3000", name: "3.000 Robux", robux: 3000, price: 480000, category: "no-ecer" },
+    { id: "rbx-3500", name: "3.500 Robux", robux: 3500, price: 560000, category: "no-ecer" },
+    { id: "rbx-4000", name: "4.000 Robux", robux: 4000, price: 640000, category: "no-ecer" },
+    { id: "rbx-4500", name: "4.500 Robux", robux: 4500, price: 720000, category: "no-ecer" },
+    { id: "rbx-5000", name: "5.000 Robux", robux: 5000, price: 800000, category: "no-ecer", badge: "Paket Sultan" },
   ] as RobuxPackage[],
 
   paymentMethods: [
-    { id: "qris", name: "QRIS (Semua E-Wallet & Bank)", category: "QRIS", icon: "QrCode", fee: 0 },
-    { id: "dana", name: "DANA", category: "E-Wallet", icon: "Wallet", fee: 0 },
-    { id: "gopay", name: "GoPay", category: "E-Wallet", icon: "Wallet", fee: 0 },
-    { id: "ovo", name: "OVO", category: "E-Wallet", icon: "Wallet", fee: 0 },
-    { id: "spay", name: "ShopeePay", category: "E-Wallet", icon: "Wallet", fee: 0 },
-    { id: "bca", name: "Bank BCA", category: "Bank Transfer", icon: "CreditCard", fee: 0 },
-    { id: "bri", name: "Bank BRI", category: "Bank Transfer", icon: "CreditCard", fee: 0 },
-    { id: "mandiri", name: "Bank Mandiri", category: "Bank Transfer", icon: "CreditCard", fee: 0 },
+    {
+      id: "qris",
+      name: "QRIS (Semua Bank & E-Wallet)",
+      category: "QRIS",
+      icon: "QrCode",
+      fee: 0,
+    },
+    {
+      id: "dana",
+      name: "DANA",
+      category: "E-Wallet",
+      icon: "Wallet",
+      fee: 0,
+    },
+    {
+      id: "gopay",
+      name: "GoPay",
+      category: "E-Wallet",
+      icon: "Wallet",
+      fee: 0,
+    },
+    {
+      id: "ovo",
+      name: "OVO",
+      category: "E-Wallet",
+      icon: "Wallet",
+      fee: 0,
+    },
+    {
+      id: "spay",
+      name: "ShopeePay",
+      category: "E-Wallet",
+      icon: "Wallet",
+      fee: 0,
+    },
+    {
+      id: "linkaja",
+      name: "LinkAja",
+      category: "E-Wallet",
+      icon: "Wallet",
+      fee: 0,
+    },
   ] as PaymentMethod[],
 
   features: [
     {
       id: "feat-1",
-      title: "Jalur Legal via Gamepass",
-      description: "Robux dikirim melalui pembelian Gamepass resmi yang Anda buat, aman tanpa risiko ban.",
-      iconName: "ShieldCheck",
-    },
-    {
-      id: "feat-2",
-      title: "100% Tanpa Password",
-      description: "Kami tidak memerlukan login akun Anda. Cukup tuliskan Username Roblox Anda.",
+      title: "Via Username (100% Tanpa Password)",
+      description: "Kami tidak memerlukan password akun Anda sama sekali. Cukup cantumkan Username Roblox Anda.",
       iconName: "Lock",
     },
     {
+      id: "feat-2",
+      title: "Jalur Legal via Gamepass",
+      description: "Robux dikirim melalui pembelian Gamepass resmi pada akun Anda sehingga aman tanpa risiko ban.",
+      iconName: "ShieldCheck",
+    },
+    {
       id: "feat-3",
-      title: "Verifikasi Cepat via WhatsApp",
-      description: "Pemesanan langsung ditangani admin via WhatsApp, chat langsung terhubung.",
-      iconName: "MessageCircle",
+      title: "Metode Bayar Lengkap (QRIS & E-Wallet)",
+      description: "Dukung pembayaran instan melalui QRIS, DANA, GoPay, OVO, ShopeePay, dan LinkAja.",
+      iconName: "QrCode",
     },
     {
       id: "feat-4",
-      title: "Garansi Pembelian",
-      description: "Jika terjadi kendala teknis atau stok kosong sebelum diproses, dana dikembalikan penuh.",
-      iconName: "RefreshCw",
+      title: "Verifikasi Cepat Langsung ke Admin",
+      description: "Pemesanan langsung ditangani Admin woksss di WhatsApp dengan respon cepat dan ramah.",
+      iconName: "MessageCircle",
     },
   ] as FeatureItem[],
 
@@ -110,36 +164,40 @@ export const siteConfig = {
     {
       step: "1",
       title: "Masukkan Username Roblox",
-      description: "Ketik Username akun Roblox tujuan Anda.",
+      description: "Tulis Username akun Roblox Anda (pastikan akun 18+ atau sudah tertaut parent).",
     },
     {
       step: "2",
-      title: "Pilih Nominal & Pembayaran",
-      description: "Tentukan nominal Robux dan metode transfer yang Anda inginkan.",
+      title: "Pilih Nominal Paket",
+      description: "Pilih Paket Ecer (100-400 R$) atau Paket No Ecer (500-5.000 R$) serta metode pembayaran.",
     },
     {
       step: "3",
-      title: "Kirim Rincian ke WhatsApp",
-      description: "Klik Beli via WhatsApp. Teks pesanan otomatis terisi dan siap dikirim ke admin.",
+      title: "Order Otomatis via WhatsApp",
+      description: "Klik Beli via WhatsApp. Format rincian pesanan sudah tersusun otomatis, tinggal kirim ke admin.",
     },
   ] as StepItem[],
 
   faqs: [
     {
-      question: "Apakah saya perlu memberikan password Roblox saya?",
-      answer: "Tidak. Jangan pernah membagikan password kepada siapa pun. Kami hanya meminta Username Roblox Anda untuk membeli Gamepass yang telah Anda buat.",
+      question: "Mengapa akun harus berusia 18+ atau tertaut akun parent?",
+      answer: "Roblox menerapkan regulasi keamanan transaksi di mana akun yang berusia 18+ atau yang sudah tertaut dengan parent account dapat membuat dan menerima transaksi Gamepass tanpa pembatasan.",
+    },
+    {
+      question: "Berapa minimal pembelian Robux di woksss?",
+      answer: "Minimal pembelian adalah 100 Robux (Rp 16.000) pada kategori Paket Ecer.",
+    },
+    {
+      question: "Apakah saya perlu memberikan password akun Roblox?",
+      answer: "Sama sekali TIDAK. Kami tidak pernah meminta password atau login ke akun Anda. Pengiriman murni melalui Username dan pembelian Gamepass.",
     },
     {
       question: "Bagaimana alur pengiriman Robux ke akun saya?",
-      answer: "Admin akan memandu Anda membuat Gamepass dengan harga tertentu di akun Roblox Anda, kemudian admin akan membeli Gamepass tersebut sehingga saldo Robux masuk ke akun Anda.",
+      answer: "Admin woksss akan memandu Anda membuat Gamepass dengan nominal harga tertentu. Admin akan membeli Gamepass tersebut, dan saldo Robux akan masuk ke akun Anda via sistem resmi Roblox.",
     },
     {
-      question: "Kapan Robux akan masuk?",
-      answer: "Setelah admin membeli Gamepass Anda, status Robux akan masuk ke 'Pending Robux' pada akun Roblox Anda (estimasi waktu pending dari sistem Roblox adalah 3 hingga 5 hari kerja).",
-    },
-    {
-      question: "Bagaimana jika ada kesalahan ketik username?",
-      answer: "Beri tahu admin di chat WhatsApp sebelum pembayaran diverifikasi agar admin dapat mencatat username yang benar.",
+      question: "Berapa lama Robux masuk setelah transaksi?",
+      answer: "Setelah admin membeli Gamepass Anda, status Robux akan langsung terlihat di tab 'Pending Robux' pada akun Roblox Anda. Estimasi pending dari Roblox adalah 3 hingga 5 hari kerja.",
     },
   ] as FaqItem[],
 };
@@ -157,23 +215,28 @@ export interface OrderData {
   username: string;
   selectedPackage: RobuxPackage;
   selectedPayment: PaymentMethod;
+  isConfirmed18: boolean;
   notes?: string;
 }
 
 // Generates WhatsApp click-to-chat URL with prefilled order details
 export const generateWhatsAppLink = (order: OrderData): string => {
-  const invoiceId = `RBX-${Date.now().toString().slice(-6)}`;
+  const invoiceId = `WKS-${Date.now().toString().slice(-6)}`;
+  const categoryLabel = order.selectedPackage.category === "ecer" ? "Paket Ecer" : "Paket No Ecer";
+
   const message = [
-    `Halo ${siteConfig.adminDisplayName}, saya mau order Topup Robux.`,
+    `Halo ${siteConfig.adminDisplayName}, saya mau order Top Up Robux via Username!`,
     ``,
-    `RINCIAN PESANAN (${invoiceId}):`,
-    `* Username Roblox: ${order.username.trim()}`,
-    `* Paket: ${order.selectedPackage.name} (${order.selectedPackage.robux.toLocaleString()} R$)`,
-    `* Metode Bayar: ${order.selectedPayment.name}`,
-    `* Total Tagihan: ${formatRupiah(order.selectedPackage.price)}`,
-    order.notes ? `* Catatan: ${order.notes}` : "",
+    `📋 *RINCIAN PESANAN (${invoiceId})*`,
+    `• Username Roblox: *${order.username.trim()}*`,
+    `• Kategori: ${categoryLabel}`,
+    `• Paket: *${order.selectedPackage.name}* (${order.selectedPackage.robux.toLocaleString()} R$)`,
+    `• Metode Pembayaran: ${order.selectedPayment.name}`,
+    `• Total Tagihan: *${formatRupiah(order.selectedPackage.price)}*`,
+    `• Konfirmasi 18+: ${order.isConfirmed18 ? "✅ Ya, akun 18+ / tertaut parent" : "⚠️ Perlu panduan admin"}`,
+    order.notes ? `• Catatan: ${order.notes}` : "",
     ``,
-    `Mohon info rekening atau QRIS pembayarannya. Terima kasih.`,
+    `Mohon info QRIS / nomor pembayaran untuk transfernya min. Terima kasih!`,
   ]
     .filter(Boolean)
     .join("\n");

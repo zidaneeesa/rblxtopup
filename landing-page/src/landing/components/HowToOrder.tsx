@@ -8,10 +8,10 @@ export default function HowToOrder() {
       <div className="section-title-wrap">
         <h2 id="steps-title" className="module-title">
           <BookOpen size={20} className="title-icon" aria-hidden="true" />
-          Panduan Order Robux
+          Panduan Order Robux via Username
         </h2>
         <span className="order-section-subtitle">
-          3 langkah mudah menyelesaikan pesanan Robux langsung ke admin
+          3 langkah mudah menyelesaikan pesanan Robux langsung ke Admin woksss
         </span>
       </div>
 

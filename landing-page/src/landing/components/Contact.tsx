@@ -4,7 +4,7 @@ import { HelpCircle, MessageSquare, Headphones } from "lucide-react";
 
 export default function Contact() {
   const consultUrl = `https://wa.me/${siteConfig.adminWhatsApp}?text=${encodeURIComponent(
-    "Halo Admin RbxTopup, saya ingin bertanya mengenai pemesanan Robux."
+    "Halo Admin woksss, saya ingin bertanya mengenai pemesanan Robux via Username."
   )}`;
 
   return (
@@ -36,7 +36,7 @@ export default function Contact() {
           <div>
             <h3 className="support-title">Butuh Bantuan Langsung?</h3>
             <p className="support-sub">
-              Admin {siteConfig.adminDisplayName} siap melayani Anda di WhatsApp
+              Admin {siteConfig.adminDisplayName} siap melayani Anda di WhatsApp ({siteConfig.adminWhatsApp})
             </p>
           </div>
         </div>

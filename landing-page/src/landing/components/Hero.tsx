@@ -1,21 +1,40 @@
 import React from "react";
+import Image from "next/image";
 import { siteConfig } from "../content/site";
-import { ArrowDown, ShieldCheck, Zap, Lock, MessageCircle } from "lucide-react";
+import { ArrowDown, ShieldCheck, Zap, Lock, MessageCircle, AlertTriangle } from "lucide-react";
+import bannerImg from "../assets/banner.jpg";
 
 export default function Hero() {
   const waConsultUrl = `https://wa.me/${siteConfig.adminWhatsApp}?text=${encodeURIComponent(
-    "Halo Admin RbxTopup, saya mau tanya seputar topup Robux."
+    "Halo Admin woksss, saya mau tanya seputar top up Robux via Username."
   )}`;
 
   return (
     <section className="landing-hero-section" aria-labelledby="hero-title">
+      {/* Top Banner Tag */}
+      <div className="hero-badge-tag">
+        <span className="badge-dot" aria-hidden="true" />
+        <span>TOP UP ROBUX MURAH &amp; TERPERCAYA</span>
+      </div>
+
       <h1 id="hero-title" className="hero-main-title">
-        Top Up Robux Murah, Kilat &amp; <span className="title-highlight">100% Legal</span>
+        ROBUX VIA USERNAME <span className="title-highlight">by woksss</span>
       </h1>
 
       <p className="hero-main-desc">
         {siteConfig.description}
       </p>
+
+      {/* Hero Banner Visual */}
+      <div className="hero-banner-frame">
+        <Image
+          src={bannerImg}
+          alt="ROBUX VIA USERNAME by woksss - Top Up Robux Murah & Terpercaya"
+          priority
+          className="hero-banner-img"
+          sizes="(max-width: 768px) 100vw, 980px"
+        />
+      </div>
 
       {/* CTA Buttons */}
       <div className="hero-cta-buttons">
@@ -34,15 +53,15 @@ export default function Hero() {
         </a>
       </div>
 
-      {/* 3 Value & Trust Pillars (Directly bridges Hero to the Order Form) */}
+      {/* 3 Value & Trust Pillars */}
       <div className="hero-value-pillars">
         <div className="pillar-item">
           <div className="pillar-icon-box">
             <Lock size={20} className="pillar-icon" aria-hidden="true" />
           </div>
           <div className="pillar-text">
-            <span className="pillar-title">Tanpa Password Akun</span>
-            <span className="pillar-sub">Hanya membutuhkan Username Roblox Anda</span>
+            <span className="pillar-title">100% Tanpa Password</span>
+            <span className="pillar-sub">Cukup masukkan Username Roblox tujuan</span>
           </div>
         </div>
 
@@ -51,8 +70,8 @@ export default function Hero() {
             <Zap size={20} className="pillar-icon" aria-hidden="true" />
           </div>
           <div className="pillar-text">
-            <span className="pillar-title">Proses Cepat &amp; Legal</span>
-            <span className="pillar-sub">Jalur resmi via Gamepass Roblox</span>
+            <span className="pillar-title">Proses Legal &amp; Cepat</span>
+            <span className="pillar-sub">Jalur resmi pembelian Gamepass Roblox</span>
           </div>
         </div>
 
@@ -62,7 +81,7 @@ export default function Hero() {
           </div>
           <div className="pillar-text">
             <span className="pillar-title">Garansi Pesanan</span>
-            <span className="pillar-sub">Dana kembali penuh jika terjadi kendala</span>
+            <span className="pillar-sub">Dana kembali jika terjadi kendala teknis</span>
           </div>
         </div>
       </div>
