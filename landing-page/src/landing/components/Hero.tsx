@@ -74,8 +74,8 @@ export default function Hero() {
             <ShieldCheck size={20} className="pillar-icon" aria-hidden="true" />
           </div>
           <div className="pillar-text">
-            <span className="pillar-title">Garansi Pesanan</span>
-            <span className="pillar-sub">Dana kembali jika terjadi kendala teknis</span>
+            <span className="pillar-title">Transaksi Terverifikasi</span>
+            <span className="pillar-sub">Status Pending Robux langsung tercatat resmi di akun Anda</span>
           </div>
         </div>
       </div>

@@ -1200,46 +1200,6 @@ html {
   gap: 1.5rem;
 }
 
-.landing-root .features-card-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
-}
-
-.landing-root .feature-item-box {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-md);
-  padding: 1.5rem;
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-}
-
-.landing-root .feature-icon-bubble {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
-  background: var(--accent-blue-soft);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.landing-root .feature-item-title {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--text-main);
-  margin-bottom: 0.35rem;
-}
-
-.landing-root .feature-item-desc {
-  font-size: 0.875rem;
-  color: var(--text-muted);
-  line-height: 1.55;
-}
-
 /* Steps */
 .landing-root .steps-card-grid {
   display: grid;
@@ -1294,96 +1254,18 @@ html {
   padding: 1.25rem 1.4rem;
 }
 
-.landing-root .faq-question-row {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  margin-bottom: 0.35rem;
-}
-
-.landing-root .faq-q-mark {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--accent-blue-soft);
-  color: var(--accent-blue);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 0.775rem;
-  flex-shrink: 0;
-}
-
 .landing-root .faq-q-title {
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 800;
   color: var(--text-main);
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
 }
 
 .landing-root .faq-answer-text {
   font-size: 0.875rem;
   color: var(--text-muted);
   line-height: 1.6;
-  padding-left: 2.15rem;
-}
-
-.landing-root .support-banner-box {
-  background: var(--bg-card);
-  border: 1.5px solid rgba(29, 78, 216, 0.3);
-  border-radius: var(--radius-md);
-  padding: 1.4rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-}
-
-.landing-root .support-left {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-}
-
-.landing-root .support-icon-circle {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--accent-blue);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.landing-root .support-title {
-  font-size: 1rem;
-  font-weight: 800;
-  color: var(--text-main);
-}
-
-.landing-root .support-sub {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-.landing-root .btn-chat-admin-wa {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background-color: var(--wa-green);
-  color: #0c1810;
-  padding: 0.65rem 1.25rem;
-  border-radius: var(--radius-sm);
-  font-weight: 800;
-  font-size: 0.875rem;
-  text-decoration: none;
-  min-height: 44px;
-}
-
-.landing-root .btn-chat-admin-wa:hover {
-  background-color: #20ba59;
 }
 
 /* ============================================
@@ -1588,10 +1470,6 @@ html {
   }
 
   .landing-root .payment-card-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .landing-root .features-card-grid {
     grid-template-columns: 1fr;
   }
 

@@ -20,13 +20,6 @@ export interface PaymentMethod {
   fee: number;
 }
 
-export interface FeatureItem {
-  id: string;
-  title: string;
-  description: string;
-  iconName: string;
-}
-
 export interface StepItem {
   step: string;
   title: string;
@@ -47,27 +40,12 @@ export const siteConfig = {
     "Pemesanan Robux via Username resmi, murah, dan terpercaya by woksss. Tanpa password akun, proses legal via Gamepass, dan pembayaran mudah melalui QRIS & semua E-Wallet.",
   adminWhatsApp: "6285141021824", // Sesuai poster: 62851-4102-1824
   adminDisplayName: "Admin WOKSSS STORE",
-  operatingHours: "Buka Setiap Hari (Fast Response)",
-  deliveryNote: "Proses cepat via Gamepass setelah konfirmasi pembayaran",
 
   // ===========================================================================
   // STATUS STOK & MAINTENANCE (Ganti isOutOfStock ke `true` jika stok habis)
   // ===========================================================================
   isOutOfStock: false,
   outOfStockNotice: "Stok Robux saat ini sedang habis. Silakan chat admin via WhatsApp untuk mendapatkan antrean restock!",
-
-  socialLinks: {
-    whatsapp: "https://wa.me/6285141021824",
-    tiktok: "https://tiktok.com/@woksss",
-    discord: "https://discord.gg/woksss",
-  },
-
-  accountRequirement: {
-    title: "AKUN HARUS 18+",
-    description: "Akun harus berusia 18+ atau sudah tertaut dengan akun parent.",
-    minOrder: "Minimal Order 100 Robux",
-    method: "Via Username (100% Tanpa Password)",
-  },
 
   paymentRules: [
     "Wajib mengisi metode pembayaran yang digunakan.",
@@ -90,15 +68,15 @@ export const siteConfig = {
     { id: "rbx-700", name: "700 Robux", robux: 700, price: 112000, category: "no-ecer" },
     { id: "rbx-800", name: "800 Robux", robux: 800, price: 128000, category: "no-ecer" },
     { id: "rbx-900", name: "900 Robux", robux: 900, price: 144000, category: "no-ecer" },
-    { id: "rbx-1000", name: "1.000 Robux", robux: 1000, price: 160000, category: "no-ecer", badge: "Paling Laris" },
+    { id: "rbx-1000", name: "1.000 Robux", robux: 1000, price: 160000, category: "no-ecer" },
     { id: "rbx-1500", name: "1.500 Robux", robux: 1500, price: 240000, category: "no-ecer" },
-    { id: "rbx-2000", name: "2.000 Robux", robux: 2000, price: 320000, category: "no-ecer", badge: "Hemat" },
+    { id: "rbx-2000", name: "2.000 Robux", robux: 2000, price: 320000, category: "no-ecer" },
     { id: "rbx-2500", name: "2.500 Robux", robux: 2500, price: 400000, category: "no-ecer" },
     { id: "rbx-3000", name: "3.000 Robux", robux: 3000, price: 480000, category: "no-ecer" },
     { id: "rbx-3500", name: "3.500 Robux", robux: 3500, price: 560000, category: "no-ecer" },
     { id: "rbx-4000", name: "4.000 Robux", robux: 4000, price: 640000, category: "no-ecer" },
     { id: "rbx-4500", name: "4.500 Robux", robux: 4500, price: 720000, category: "no-ecer" },
-    { id: "rbx-5000", name: "5.000 Robux", robux: 5000, price: 800000, category: "no-ecer", badge: "Paket Sultan" },
+    { id: "rbx-5000", name: "5.000 Robux", robux: 5000, price: 800000, category: "no-ecer" },
   ] as RobuxPackage[],
 
   paymentMethods: [
@@ -145,33 +123,6 @@ export const siteConfig = {
       fee: 0,
     },
   ] as PaymentMethod[],
-
-  features: [
-    {
-      id: "feat-1",
-      title: "Via Username (100% Tanpa Password)",
-      description: "Kami tidak memerlukan password akun Anda sama sekali. Cukup cantumkan Username & Display Name Roblox Anda.",
-      iconName: "Lock",
-    },
-    {
-      id: "feat-2",
-      title: "Jalur Legal via Gamepass",
-      description: "Robux dikirim melalui pembelian Gamepass resmi pada akun Anda sehingga aman tanpa risiko ban.",
-      iconName: "ShieldCheck",
-    },
-    {
-      id: "feat-3",
-      title: "Metode Bayar Lengkap (QRIS & E-Wallet)",
-      description: "Dukung pembayaran instan melalui QRIS, DANA, GoPay, OVO, ShopeePay, dan LinkAja.",
-      iconName: "QrCode",
-    },
-    {
-      id: "feat-4",
-      title: "Verifikasi Cepat Langsung ke Admin",
-      description: "Pemesanan langsung ditangani Admin WOKSSS STORE di WhatsApp dengan respon cepat dan ramah.",
-      iconName: "MessageCircle",
-    },
-  ] as FeatureItem[],
 
   steps: [
     {

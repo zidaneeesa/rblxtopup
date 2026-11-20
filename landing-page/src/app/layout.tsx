@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "../landing/styles.css";
 
 export const metadata: Metadata = {
-  title: "RbxTopup - Top Up Robux Langsung ke WhatsApp Admin",
+  title: "ROBUX VIA USERNAME by woksss - Top Up Robux Murah & Terpercaya",
   description:
-    "Layanan pemesanan Robux aman tanpa password akun. Pilih paket dan konfirmasi langsung ke WhatsApp admin via sistem Gamepass resmi.",
+    "Pemesanan Robux via Username resmi, murah, dan terpercaya by woksss. 100% tanpa password akun, proses legal via Gamepass, dan pembayaran mudah via QRIS & E-Wallet.",
 };
 
 export default function RootLayout({

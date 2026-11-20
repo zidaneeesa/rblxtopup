@@ -20,7 +20,7 @@ import {
   X,
   AlertTriangle,
   BadgeInfo,
-  Smile,
+  AtSign,
 } from "lucide-react";
 import pricelistImg from "../assets/pricelist.jpg";
 
@@ -121,7 +121,7 @@ export default function Products() {
         <div className="store-stock-alert" role="alert">
           <AlertTriangle size={22} className="stock-alert-icon" aria-hidden="true" />
           <div className="stock-alert-content">
-            <span className="stock-alert-title">PEMBERITAHUAN STOK: SAAT INI STOK ROBUR SEDANG HABIS</span>
+            <span className="stock-alert-title">PEMBERITAHUAN STOK: SAAT INI STOK ROBUX SEDANG HABIS</span>
             <p className="stock-alert-desc">{siteConfig.outOfStockNotice}</p>
           </div>
         </div>
@@ -187,7 +187,7 @@ export default function Products() {
                   Display Name Roblox <span className="label-required">*</span>
                 </label>
                 <div className="input-field-wrap">
-                  <Smile className="input-left-icon" size={18} aria-hidden="true" />
+                  <AtSign className="input-left-icon" size={18} aria-hidden="true" />
                   <input
                     id="roblox-displayname-input"
                     name="roblox-displayname"
@@ -255,7 +255,7 @@ export default function Products() {
                   className={`tab-filter-btn ${activeTab === "ecer" ? "active" : ""}`}
                   onClick={() => setActiveTab("ecer")}
                 >
-                  ⭐ Paket Ecer (100-400)
+                  Paket Ecer (100 - 400)
                 </button>
                 <button
                   type="button"
@@ -264,7 +264,7 @@ export default function Products() {
                   className={`tab-filter-btn ${activeTab === "no-ecer" ? "active" : ""}`}
                   onClick={() => setActiveTab("no-ecer")}
                 >
-                  🔥 Paket No Ecer (500-5.000)
+                  Paket No Ecer (500 - 5.000)
                 </button>
               </div>
             </div>
