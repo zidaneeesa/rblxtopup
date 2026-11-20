@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { siteConfig } from "../content/site";
-import { ArrowDown, ShieldCheck, Zap, Lock, MessageCircle, AlertTriangle } from "lucide-react";
+import { ArrowDown, ShieldCheck, Zap, Lock, MessageCircle } from "lucide-react";
 import bannerImg from "../assets/banner.jpg";
 
 export default function Hero() {
@@ -11,12 +11,6 @@ export default function Hero() {
 
   return (
     <section className="landing-hero-section" aria-labelledby="hero-title">
-      {/* Top Banner Tag */}
-      <div className="hero-badge-tag">
-        <span className="badge-dot" aria-hidden="true" />
-        <span>TOP UP ROBUX MURAH &amp; TERPERCAYA</span>
-      </div>
-
       <h1 id="hero-title" className="hero-main-title">
         ROBUX VIA USERNAME <span className="title-highlight">by woksss</span>
       </h1>

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { siteConfig } from "../content/site";
-import { Gamepad2, MessageCircle, Menu, X, Sun, Moon, Shield } from "lucide-react";
+import { MessageCircle, Menu, X, Sun, Moon } from "lucide-react";
 
 interface NavbarProps {
   theme: "dark" | "light";
@@ -19,10 +19,15 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
   return (
     <header className="site-header">
       <div className="header-container">
-        {/* Brand Logo */}
+        {/* Brand Logo - Official Roblox Tilted Cube + Brand Typography */}
         <a href="#" className="header-brand" aria-label={`${siteConfig.brandTitle} ${siteConfig.brandSubtitle} - Beranda`}>
-          <div className="brand-icon-box">
-            <Gamepad2 size={22} color="#ffffff" strokeWidth={2.4} aria-hidden="true" />
+          <div className="brand-logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(16 16) rotate(-15) translate(-16 -16)">
+                <rect x="4" y="4" width="24" height="24" rx="4.5" fill="var(--accent-blue)" />
+                <rect x="11.5" y="11.5" width="9" height="9" rx="2" fill="var(--bg-card)" />
+              </g>
+            </svg>
           </div>
           <div className="brand-text-column">
             <span className="brand-text">

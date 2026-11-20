@@ -95,16 +95,16 @@ html {
   color: var(--text-main);
 }
 
-.landing-root .brand-icon-box {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #1d4ed8 0%, #38bdf8 100%);
+.landing-root .brand-logo-mark {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.35);
   flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.landing-root .header-brand:hover .brand-logo-mark {
+  transform: rotate(-6deg) scale(1.08);
 }
 
 .landing-root .brand-text-column {
@@ -248,34 +248,6 @@ html {
   align-items: center;
 }
 
-.landing-root .hero-badge-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background-color: var(--accent-blue-soft);
-  color: var(--accent-blue);
-  font-size: 0.775rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  padding: 0.35rem 0.85rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(29, 78, 216, 0.2);
-  margin-bottom: 1.25rem;
-}
-
-.landing-root .badge-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--accent-cyan);
-  display: inline-block;
-  animation: pulse-dot 2s infinite ease-in-out;
-}
-
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.85); }
-}
 
 .landing-root .hero-main-title {
   font-size: clamp(2rem, 5vw, 3.25rem);
