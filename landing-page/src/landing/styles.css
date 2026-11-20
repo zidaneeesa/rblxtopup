@@ -1255,10 +1255,16 @@ html {
 }
 
 .landing-root .step-badge-num {
-  font-size: 1.35rem;
-  font-weight: 900;
+  font-size: 0.775rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--accent-blue);
-  margin-bottom: 0.4rem;
+  background: var(--accent-blue-soft);
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.75rem;
 }
 
 .landing-root .step-item-title {

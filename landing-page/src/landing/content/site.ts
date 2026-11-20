@@ -176,18 +176,21 @@ export const siteConfig = {
   steps: [
     {
       step: "1",
-      title: "Masukkan Username & Display Name",
-      description: "Tulis Username & Display Name akun Roblox Anda (pastikan akun 18+ atau sudah tertaut parent).",
+      title: "Kirim Rincian & Pembayaran",
+      description:
+        "Kirim format pesanan dari web ke WhatsApp admin woksss dan selesaikan transfer via QRIS atau E-Wallet pilihan Anda.",
     },
     {
       step: "2",
-      title: "Pilih Nominal Paket",
-      description: "Pilih Paket Ecer (100-400 R$) atau Paket No Ecer (500-5.000 R$) serta metode pembayaran.",
+      title: "Setting Gamepass Roblox",
+      description:
+        "Admin akan memberikan panduan dan nominal Gamepass yang perlu Anda buat di akun Roblox Anda (tanpa perlu password).",
     },
     {
       step: "3",
-      title: "Order Otomatis via WhatsApp",
-      description: "Klik Beli via WhatsApp. Format rincian pesanan sudah tersusun otomatis, tinggal kirim ke admin.",
+      title: "Robux Masuk Legal (Pending)",
+      description:
+        "Admin membeli Gamepass Anda. Saldo Robux langsung tercatat resmi di akun Anda dengan status 'Pending Robux' dari Roblox.",
     },
   ] as StepItem[],
 
