@@ -19,16 +19,17 @@ import {
   AlertCircle,
   ReceiptText,
   ShieldCheck,
-  Check,
-  Sparkles,
-  Info,
   Maximize2,
   X,
+  AlertTriangle,
+  BadgeInfo,
+  Smile,
 } from "lucide-react";
 import pricelistImg from "../assets/pricelist.jpg";
 
 export default function Products() {
   const [username, setUsername] = useState("");
+  const [displayName, setDisplayName] = useState("");
   const [activeTab, setActiveTab] = useState<"all" | "ecer" | "no-ecer">("all");
   const [selectedPackage, setSelectedPackage] = useState<RobuxPackage>(
     siteConfig.packages.find((p) => p.isPopular) || siteConfig.packages[4]
@@ -58,12 +59,22 @@ export default function Products() {
       return;
     }
 
+    if (!displayName.trim()) {
+      setError("Display Name Roblox wajib diisi sebelum melanjutkan.");
+      const inputEl = document.getElementById("roblox-displayname-input");
+      if (inputEl) {
+        inputEl.focus();
+        inputEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      return;
+    }
+
     setError(null);
     const waUrl = generateWhatsAppLink({
       username: username.trim(),
+      displayName: displayName.trim(),
       selectedPackage,
       selectedPayment,
-      isConfirmed18,
     });
     window.open(waUrl, "_blank", "noopener,noreferrer");
   };
@@ -76,6 +87,9 @@ export default function Products() {
         return <Wallet size={18} color="#2563eb" aria-hidden="true" />;
     }
   };
+
+  const isAbove400k = selectedPackage.price > 400000;
+  const splitAmount = Math.ceil(selectedPackage.price / 2);
 
   return (
     <section className="order-section" id="order-section" aria-labelledby="order-title">
@@ -113,38 +127,62 @@ export default function Products() {
       </div>
 
       <form onSubmit={handleCheckout} noValidate className="order-form-container">
-        {/* Step 1: Username */}
+        {/* Step 1: Username & Display Name */}
         <div className="order-card-box">
           <div className="card-step-header">
             <span className="step-circle" aria-hidden="true">1</span>
-            <h3 className="step-header-text">Masukkan Username Roblox</h3>
+            <h3 className="step-header-text">Masukkan Username &amp; Display Name Roblox</h3>
           </div>
 
           <div className="card-step-body">
-            <label htmlFor="roblox-username-input" className="form-input-label">
-              Username akun Roblox tujuan (bukan Display Name)
-            </label>
-            <div className="input-field-wrap">
-              <User className="input-left-icon" size={18} aria-hidden="true" />
-              <input
-                id="roblox-username-input"
-                name="roblox-username"
-                type="text"
-                autoComplete="off"
-                className="text-input-field"
-                placeholder="Contoh: RobloxGamer_123"
-                value={username}
-                aria-describedby={error ? "username-error username-hint" : "username-hint"}
-                aria-invalid={error ? "true" : "false"}
-                onChange={(e) => {
-                  setUsername(e.target.value);
-                  if (error) setError(null);
-                }}
-              />
+            <div className="two-fields-row">
+              <div className="field-group">
+                <label htmlFor="roblox-username-input" className="form-input-label">
+                  Username Akun Roblox <span className="label-required">*</span>
+                </label>
+                <div className="input-field-wrap">
+                  <User className="input-left-icon" size={18} aria-hidden="true" />
+                  <input
+                    id="roblox-username-input"
+                    name="roblox-username"
+                    type="text"
+                    autoComplete="off"
+                    className="text-input-field"
+                    placeholder="Contoh: RobloxGamer_123"
+                    value={username}
+                    onChange={(e) => {
+                      setUsername(e.target.value);
+                      if (error) setError(null);
+                    }}
+                  />
+                </div>
+              </div>
+
+              <div className="field-group">
+                <label htmlFor="roblox-displayname-input" className="form-input-label">
+                  Display Name Roblox <span className="label-required">*</span>
+                </label>
+                <div className="input-field-wrap">
+                  <Smile className="input-left-icon" size={18} aria-hidden="true" />
+                  <input
+                    id="roblox-displayname-input"
+                    name="roblox-displayname"
+                    type="text"
+                    autoComplete="off"
+                    className="text-input-field"
+                    placeholder="Contoh: GamerPro"
+                    value={displayName}
+                    onChange={(e) => {
+                      setDisplayName(e.target.value);
+                      if (error) setError(null);
+                    }}
+                  />
+                </div>
+              </div>
             </div>
 
             {error && (
-              <div id="username-error" className="form-error-row" role="alert">
+              <div id="form-error" className="form-error-row" role="alert">
                 <AlertCircle size={15} aria-hidden="true" />
                 <span>{error}</span>
               </div>
@@ -247,7 +285,7 @@ export default function Products() {
           </div>
         </div>
 
-        {/* Step 3: Payment Method */}
+        {/* Step 3: Payment Method & Payment Rules */}
         <div className="order-card-box">
           <div className="card-step-header">
             <span className="step-circle" aria-hidden="true">3</span>
@@ -256,7 +294,7 @@ export default function Products() {
 
           <div className="card-step-body">
             <p className="payment-intro-text">
-              Mendukung semua E-Wallet dan QRIS untuk transfer cepat dan bebas biaya admin:
+              Pilih metode transfer pembayaran yang Anda gunakan:
             </p>
             <div className="payment-card-grid" role="radiogroup" aria-label="Metode Pembayaran">
               {siteConfig.paymentMethods.map((pm) => {
@@ -279,6 +317,30 @@ export default function Products() {
                 );
               })}
             </div>
+
+            {/* Peraturan Pembayaran Box (Wajib Sesuai Format Teman) */}
+            <div className="payment-rules-box">
+              <div className="rules-header">
+                <AlertTriangle size={18} className="rules-icon" aria-hidden="true" />
+                <span className="rules-title">PERATURAN PEMBAYARAN</span>
+              </div>
+              <ul className="rules-list">
+                {siteConfig.paymentRules.map((rule, idx) => (
+                  <li key={idx} className="rules-item">
+                    {rule}
+                  </li>
+                ))}
+              </ul>
+
+              {isAbove400k && (
+                <div className="rule-400k-alert">
+                  <BadgeInfo size={16} aria-hidden="true" />
+                  <span>
+                    Total pesanan ini <strong>{formatRupiah(selectedPackage.price)}</strong> (di atas 400K), maka wajib transfer 2x: masing-masing <strong>{formatRupiah(splitAmount)}</strong>.
+                  </span>
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
@@ -286,33 +348,35 @@ export default function Products() {
         <div className="summary-card-box" aria-live="polite">
           <div className="summary-header-row">
             <ReceiptText size={18} color="#2563eb" aria-hidden="true" />
-            <span>Rincian Pembelian</span>
+            <span>Format Rincian Order WhatsApp</span>
           </div>
 
-          <div className="summary-line-item">
-            <span className="line-label">Target Akun Roblox</span>
-            <span className="line-value">
-              {username.trim() ? `@${username.trim()}` : "Belum diisi"}
-            </span>
-          </div>
-
-          <div className="summary-line-item">
-            <span className="line-label">Paket Dipilih</span>
-            <span className="line-value">
-              {selectedPackage.name} ({selectedPackage.category === "ecer" ? "Paket Ecer" : "Paket No Ecer"})
-            </span>
-          </div>
-
-          <div className="summary-line-item">
-            <span className="line-label">Metode Pembayaran</span>
-            <span className="line-value">{selectedPayment.name}</span>
-          </div>
-
-          <div className="summary-line-item">
-            <span className="line-label">Status Akun 18+</span>
-            <span className="line-value">
-              {isConfirmed18 ? "✅ Terkonfirmasi 18+ / Parent" : "⚠️ Belum konfirmasi"}
-            </span>
+          {/* Preview Format Chat WhatsApp persis seperti yang akan terkirim */}
+          <div className="wa-format-preview-box">
+            <div className="wa-preview-line">
+              <span className="wa-key">username :</span>
+              <span className="wa-val">{username.trim() || "(belum diisi)"}</span>
+            </div>
+            <div className="wa-preview-line">
+              <span className="wa-key">displayname :</span>
+              <span className="wa-val">{displayName.trim() || "(belum diisi)"}</span>
+            </div>
+            <div className="wa-preview-line">
+              <span className="wa-key">jumlah robux :</span>
+              <span className="wa-val">{selectedPackage.robux.toLocaleString()} Robux ({formatRupiah(selectedPackage.price)})</span>
+            </div>
+            <div className="wa-preview-line">
+              <span className="wa-key">metode pembayaran :</span>
+              <span className="wa-val">{selectedPayment.name}</span>
+            </div>
+            <div className="wa-preview-note">
+              ⚠️ PERATURAN PEMBAYARAN<br />
+              - Wajib mengisi metode pembayaran yang digunakan.<br />
+              - Wajib menyertakan bukti transfer setelah melakukan pembayaran.<br />
+              - Jika total TF di atas 400K, wajib TF 2x.<br />
+              Harap isi format order dengan lengkap dan benar yaa!<br />
+              Terima kasih sudah order di WOKSSS STORE
+            </div>
           </div>
 
           <div className="summary-total-line">
@@ -322,11 +386,11 @@ export default function Products() {
 
           <button type="submit" className="btn-wa-checkout">
             <MessageCircle size={20} aria-hidden="true" />
-            <span>Beli Sekarang via WhatsApp</span>
+            <span>Kirim Format Order ke WhatsApp</span>
           </button>
 
           <p className="summary-note-text">
-            Format pesanan otomatis dibuat di WhatsApp admin ({siteConfig.adminWhatsApp}). Anda tinggal menekan tombol kirim di WhatsApp.
+            Format di atas otomatis dibuat saat Anda menekan tombol. Anda tinggal klik tombol &quot;Kirim&quot; di WhatsApp.
           </p>
         </div>
       </form>

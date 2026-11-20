@@ -38,14 +38,14 @@ export interface FaqItem {
 }
 
 export const siteConfig = {
-  name: "woksss",
+  name: "WOKSSS STORE",
   brandTitle: "ROBUX VIA USERNAME",
   brandSubtitle: "by woksss",
   tagline: "Top Up Robux Murah & Terpercaya!",
   description:
     "Pemesanan Robux via Username resmi, murah, dan terpercaya by woksss. Tanpa password akun, proses legal via Gamepass, dan pembayaran mudah melalui QRIS & semua E-Wallet.",
   adminWhatsApp: "6285141021824", // Sesuai poster: 62851-4102-1824
-  adminDisplayName: "Admin woksss",
+  adminDisplayName: "Admin WOKSSS STORE",
   operatingHours: "Buka Setiap Hari (Fast Response)",
   deliveryNote: "Proses cepat via Gamepass setelah konfirmasi pembayaran",
 
@@ -62,7 +62,13 @@ export const siteConfig = {
     method: "Via Username (100% Tanpa Password)",
   },
 
-  notice: "PENTING: Kami tidak pernah meminta password akun Roblox Anda. Hanya butuh Username.",
+  paymentRules: [
+    "Wajib mengisi metode pembayaran yang digunakan.",
+    "Wajib menyertakan bukti transfer setelah melakukan pembayaran.",
+    "Jika total TF di atas 400K, wajib TF 2x.",
+  ],
+
+  notice: "PENTING: Kami tidak pernah meminta password akun Roblox Anda. Hanya butuh Username & Display Name.",
 
   packages: [
     // === PAKET ECER ===
@@ -137,7 +143,7 @@ export const siteConfig = {
     {
       id: "feat-1",
       title: "Via Username (100% Tanpa Password)",
-      description: "Kami tidak memerlukan password akun Anda sama sekali. Cukup cantumkan Username Roblox Anda.",
+      description: "Kami tidak memerlukan password akun Anda sama sekali. Cukup cantumkan Username & Display Name Roblox Anda.",
       iconName: "Lock",
     },
     {
@@ -155,7 +161,7 @@ export const siteConfig = {
     {
       id: "feat-4",
       title: "Verifikasi Cepat Langsung ke Admin",
-      description: "Pemesanan langsung ditangani Admin woksss di WhatsApp dengan respon cepat dan ramah.",
+      description: "Pemesanan langsung ditangani Admin WOKSSS STORE di WhatsApp dengan respon cepat dan ramah.",
       iconName: "MessageCircle",
     },
   ] as FeatureItem[],
@@ -163,8 +169,8 @@ export const siteConfig = {
   steps: [
     {
       step: "1",
-      title: "Masukkan Username Roblox",
-      description: "Tulis Username akun Roblox Anda (pastikan akun 18+ atau sudah tertaut parent).",
+      title: "Masukkan Username & Display Name",
+      description: "Tulis Username & Display Name akun Roblox Anda (pastikan akun 18+ atau sudah tertaut parent).",
     },
     {
       step: "2",
@@ -184,7 +190,7 @@ export const siteConfig = {
       answer: "Roblox menerapkan regulasi keamanan transaksi di mana akun yang berusia 18+ atau yang sudah tertaut dengan parent account dapat membuat dan menerima transaksi Gamepass tanpa pembatasan.",
     },
     {
-      question: "Berapa minimal pembelian Robux di woksss?",
+      question: "Berapa minimal pembelian Robux di WOKSSS STORE?",
       answer: "Minimal pembelian adalah 100 Robux (Rp 16.000) pada kategori Paket Ecer.",
     },
     {
@@ -192,8 +198,12 @@ export const siteConfig = {
       answer: "Sama sekali TIDAK. Kami tidak pernah meminta password atau login ke akun Anda. Pengiriman murni melalui Username dan pembelian Gamepass.",
     },
     {
+      question: "Bagaimana jika total transfer di atas 400K?",
+      answer: "Sesuai Peraturan Pembayaran WOKSSS STORE, jika total transfer nominal di atas Rp 400.000 (misalnya 3.000 Robux seharga Rp 480.000), wajib melakukan transfer sebanyak 2 kali.",
+    },
+    {
       question: "Bagaimana alur pengiriman Robux ke akun saya?",
-      answer: "Admin woksss akan memandu Anda membuat Gamepass dengan nominal harga tertentu. Admin akan membeli Gamepass tersebut, dan saldo Robux akan masuk ke akun Anda via sistem resmi Roblox.",
+      answer: "Admin WOKSSS STORE akan memandu Anda membuat Gamepass dengan nominal harga tertentu. Admin akan membeli Gamepass tersebut, dan saldo Robux akan masuk ke akun Anda via sistem resmi Roblox.",
     },
     {
       question: "Berapa lama Robux masuk setelah transaksi?",
@@ -213,34 +223,30 @@ export const formatRupiah = (amount: number): string => {
 
 export interface OrderData {
   username: string;
+  displayName: string;
   selectedPackage: RobuxPackage;
   selectedPayment: PaymentMethod;
-  isConfirmed18: boolean;
   notes?: string;
 }
 
-// Generates WhatsApp click-to-chat URL with prefilled order details
+// Generates WhatsApp click-to-chat URL with the exact format required by the user
 export const generateWhatsAppLink = (order: OrderData): string => {
-  const invoiceId = `WKS-${Date.now().toString().slice(-6)}`;
-  const categoryLabel = order.selectedPackage.category === "ecer" ? "Paket Ecer" : "Paket No Ecer";
-
-  const message = [
-    `Halo ${siteConfig.adminDisplayName}, saya mau order Top Up Robux via Username!`,
+  const lines = [
+    `username : ${order.username.trim()}`,
+    `displayname : ${order.displayName.trim() || "-"}`,
+    `jumlah robux : ${order.selectedPackage.robux.toLocaleString()} Robux (${formatRupiah(order.selectedPackage.price)})`,
+    `metode pembayaran : ${order.selectedPayment.name}`,
     ``,
-    `📋 *RINCIAN PESANAN (${invoiceId})*`,
-    `• Username Roblox: *${order.username.trim()}*`,
-    `• Kategori: ${categoryLabel}`,
-    `• Paket: *${order.selectedPackage.name}* (${order.selectedPackage.robux.toLocaleString()} R$)`,
-    `• Metode Pembayaran: ${order.selectedPayment.name}`,
-    `• Total Tagihan: *${formatRupiah(order.selectedPackage.price)}*`,
-    `• Konfirmasi 18+: ${order.isConfirmed18 ? "✅ Ya, akun 18+ / tertaut parent" : "⚠️ Perlu panduan admin"}`,
-    order.notes ? `• Catatan: ${order.notes}` : "",
+    `⚠️ PERATURAN PEMBAYARAN`,
+    `- Wajib mengisi metode pembayaran yang digunakan.`,
+    `- Wajib menyertakan bukti transfer setelah melakukan pembayaran.`,
+    `- Jika total TF di atas 400K, wajib TF 2x.`,
     ``,
-    `Mohon info QRIS / nomor pembayaran untuk transfernya min. Terima kasih!`,
-  ]
-    .filter(Boolean)
-    .join("\n");
+    `Harap isi format order dengan lengkap dan benar yaa!`,
+    `Terima kasih sudah order di WOKSSS STORE`,
+  ];
 
+  const message = lines.join("\n");
   const encodedMessage = encodeURIComponent(message);
   return `https://wa.me/${siteConfig.adminWhatsApp}?text=${encodedMessage}`;
 };

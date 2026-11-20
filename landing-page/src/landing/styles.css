@@ -687,6 +687,22 @@ html {
   border-color: var(--accent-blue);
 }
 
+.landing-root .two-fields-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.landing-root .field-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.landing-root .label-required {
+  color: #dc2626;
+  font-weight: 800;
+}
+
 .landing-root .form-error-row {
   display: flex;
   align-items: center;
@@ -883,6 +899,107 @@ html {
 .landing-root .payment-cat-tag {
   font-size: 0.725rem;
   color: var(--text-dim);
+}
+
+/* Payment Rules Box */
+.landing-root .payment-rules-box {
+  margin-top: 1.25rem;
+  background-color: rgba(217, 119, 6, 0.06);
+  border: 1px solid rgba(217, 119, 6, 0.25);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+}
+
+.landing-root .rules-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.landing-root .rules-icon {
+  color: #d97706;
+}
+
+.landing-root .rules-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #b45309;
+  letter-spacing: 0.02em;
+}
+
+.landing-root .rules-list {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.landing-root .rules-item {
+  font-size: 0.85rem;
+  color: var(--text-main);
+  position: relative;
+  padding-left: 1.25rem;
+  line-height: 1.45;
+}
+
+.landing-root .rules-item::before {
+  content: "•";
+  position: absolute;
+  left: 0.35rem;
+  color: #d97706;
+  font-weight: 800;
+}
+
+.landing-root .rule-400k-alert {
+  margin-top: 0.65rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.825rem;
+  color: var(--accent-blue);
+}
+
+/* Summary Card & WhatsApp Format Preview Box */
+.landing-root .wa-format-preview-box {
+  background-color: var(--bg-card-hover);
+  border: 1px dashed var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+  font-family: monospace, system-ui;
+  font-size: 0.85rem;
+}
+
+.landing-root .wa-preview-line {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.2rem 0;
+}
+
+.landing-root .wa-key {
+  font-weight: 800;
+  color: var(--accent-blue);
+  min-width: 150px;
+}
+
+.landing-root .wa-val {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.landing-root .wa-preview-note {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
 }
 
 /* Summary Card */
@@ -1369,5 +1486,14 @@ html {
 
   .landing-root .steps-card-grid {
     grid-template-columns: 1fr;
+  }
+
+  .landing-root .two-fields-row {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-root .wa-preview-line {
+    flex-direction: column;
+    gap: 0.15rem;
   }
 }
