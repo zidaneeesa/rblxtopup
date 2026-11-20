@@ -14,8 +14,6 @@ import {
   ShieldAlert,
   CheckCircle2,
   MessageCircle,
-  QrCode,
-  Wallet,
   AlertCircle,
   ReceiptText,
   Maximize2,
@@ -85,12 +83,22 @@ export default function Products() {
     window.open(waUrl, "_blank", "noopener,noreferrer");
   };
 
-  const paymentIcon = (iconName: string) => {
-    switch (iconName) {
-      case "QrCode":
-        return <QrCode size={18} color="#0284c7" aria-hidden="true" />;
+  const renderPaymentBadge = (methodId: string) => {
+    switch (methodId) {
+      case "qris":
+        return <span className="payment-brand-badge badge-qris">QRIS</span>;
+      case "dana":
+        return <span className="payment-brand-badge badge-dana">DANA</span>;
+      case "gopay":
+        return <span className="payment-brand-badge badge-gopay">GoPay</span>;
+      case "ovo":
+        return <span className="payment-brand-badge badge-ovo">OVO</span>;
+      case "spay":
+        return <span className="payment-brand-badge badge-spay">ShopeePay</span>;
+      case "linkaja":
+        return <span className="payment-brand-badge badge-linkaja">LinkAja</span>;
       default:
-        return <Wallet size={18} color="#2563eb" aria-hidden="true" />;
+        return <span className="payment-brand-badge badge-default">E-Wallet</span>;
     }
   };
 
@@ -348,7 +356,7 @@ export default function Products() {
                     className={`payment-item-card ${isSelected ? "is-selected" : ""}`}
                     onClick={() => setSelectedPayment(pm)}
                   >
-                    <div className="payment-icon-wrapper">{paymentIcon(pm.icon)}</div>
+                    <div className="payment-badge-wrapper">{renderPaymentBadge(pm.id)}</div>
                     <div className="payment-details">
                       <div className="payment-item-name">{pm.name}</div>
                       <span className="payment-cat-tag">{pm.category}</span>

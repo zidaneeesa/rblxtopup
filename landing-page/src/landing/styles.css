@@ -918,8 +918,58 @@ html {
   background-color: var(--accent-blue-soft);
 }
 
-.landing-root .payment-icon-wrapper {
+.landing-root .payment-badge-wrapper {
   flex-shrink: 0;
+}
+
+.landing-root .payment-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.725rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  min-width: 68px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.landing-root .badge-qris {
+  background-color: #0f172a;
+  color: #ffffff;
+  border: 1px solid #334155;
+}
+
+.landing-root .badge-dana {
+  background-color: #118eea;
+  color: #ffffff;
+}
+
+.landing-root .badge-gopay {
+  background-color: #00aed6;
+  color: #ffffff;
+}
+
+.landing-root .badge-ovo {
+  background-color: #4c3494;
+  color: #ffffff;
+}
+
+.landing-root .badge-spay {
+  background-color: #ee4d2d;
+  color: #ffffff;
+}
+
+.landing-root .badge-linkaja {
+  background-color: #ed1c24;
+  color: #ffffff;
+}
+
+.landing-root .badge-default {
+  background-color: var(--accent-blue);
+  color: #ffffff;
 }
 
 .landing-root .payment-item-name {
