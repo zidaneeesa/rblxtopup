@@ -237,7 +237,7 @@ export const generateWhatsAppLink = (order: OrderData): string => {
     `jumlah robux : ${order.selectedPackage.robux.toLocaleString()} Robux (${formatRupiah(order.selectedPackage.price)})`,
     `metode pembayaran : ${order.selectedPayment.name}`,
     ``,
-    `⚠️ PERATURAN PEMBAYARAN`,
+    `PERATURAN PEMBAYARAN`,
     `- Wajib mengisi metode pembayaran yang digunakan.`,
     `- Wajib menyertakan bukti transfer setelah melakukan pembayaran.`,
     `- Jika total TF di atas 400K, wajib TF 2x.`,

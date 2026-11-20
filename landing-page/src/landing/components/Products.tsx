@@ -370,7 +370,7 @@ export default function Products() {
               <span className="wa-val">{selectedPayment.name}</span>
             </div>
             <div className="wa-preview-note">
-              ⚠️ PERATURAN PEMBAYARAN<br />
+              PERATURAN PEMBAYARAN<br />
               - Wajib mengisi metode pembayaran yang digunakan.<br />
               - Wajib menyertakan bukti transfer setelah melakukan pembayaran.<br />
               - Jika total TF di atas 400K, wajib TF 2x.<br />
