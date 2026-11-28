@@ -190,8 +190,8 @@ export interface OrderData {
   notes?: string;
 }
 
-// Generates WhatsApp click-to-chat URL with the exact format required by the user
-export const generateWhatsAppLink = (order: OrderData): string => {
+// Formats the order text to be sent or copied
+export const formatOrderMessage = (order: OrderData): string => {
   const lines = [
     `username : ${order.username.trim()}`,
     `displayname : ${order.displayName.trim() || "-"}`,
@@ -206,8 +206,12 @@ export const generateWhatsAppLink = (order: OrderData): string => {
     `Harap isi format order dengan lengkap dan benar yaa!`,
     `Terima kasih sudah order di WOKSSS STORE`,
   ];
+  return lines.join("\n");
+};
 
-  const message = lines.join("\n");
+// Generates WhatsApp click-to-chat URL with the exact format required by the user
+export const generateWhatsAppLink = (order: OrderData): string => {
+  const message = formatOrderMessage(order);
   const encodedMessage = encodeURIComponent(message);
   return `https://wa.me/${siteConfig.adminWhatsApp}?text=${encodedMessage}`;
 };

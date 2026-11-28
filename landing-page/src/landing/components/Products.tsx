@@ -6,6 +6,7 @@ import {
   siteConfig,
   formatRupiah,
   generateWhatsAppLink,
+  formatOrderMessage,
   RobuxPackage,
   PaymentMethod,
 } from "../content/site";
@@ -21,6 +22,10 @@ import {
   AlertTriangle,
   BadgeInfo,
   AtSign,
+  Copy,
+  Check,
+  ExternalLink,
+  ArrowRight,
 } from "lucide-react";
 import pricelistImg from "../assets/pricelist.jpg";
 
@@ -39,6 +44,79 @@ export default function Products() {
   const [isConfirmed18, setIsConfirmed18] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [showPosterModal, setShowPosterModal] = useState<boolean>(false);
+  const [copied, setCopied] = useState<boolean>(false);
+
+  const handleCopyFormat = async () => {
+    if (!username.trim()) {
+      setError("Isi Username Roblox terlebih dahulu sebelum menyalin format.");
+      const inputEl = document.getElementById("roblox-username-input");
+      if (inputEl) {
+        inputEl.focus();
+        inputEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      return;
+    }
+
+    if (!displayName.trim()) {
+      setError("Isi Display Name Roblox terlebih dahulu sebelum menyalin format.");
+      const inputEl = document.getElementById("roblox-displayname-input");
+      if (inputEl) {
+        inputEl.focus();
+        inputEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      return;
+    }
+
+    setError(null);
+    const textToCopy = formatOrderMessage({
+      username: username.trim(),
+      displayName: displayName.trim(),
+      selectedPackage,
+      selectedPayment,
+    });
+
+    try {
+      await navigator.clipboard.writeText(textToCopy);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = textToCopy;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    }
+  };
+
+  const handleMobileQuickAction = () => {
+    if (!username.trim()) {
+      setError("Isi Username Roblox terlebih dahulu.");
+      const inputEl = document.getElementById("roblox-username-input");
+      if (inputEl) {
+        inputEl.focus();
+        inputEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      return;
+    }
+
+    if (!displayName.trim()) {
+      setError("Isi Display Name Roblox terlebih dahulu.");
+      const inputEl = document.getElementById("roblox-displayname-input");
+      if (inputEl) {
+        inputEl.focus();
+        inputEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      return;
+    }
+
+    const summaryEl = document.getElementById("summary-box");
+    if (summaryEl) {
+      summaryEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   const filteredPackages = siteConfig.packages.filter((pkg) => {
     if (activeTab === "all") return true;
@@ -161,9 +239,23 @@ export default function Products() {
           <div className="card-step-body">
             <div className="two-fields-row">
               <div className="field-group">
-                <label htmlFor="roblox-username-input" className="form-input-label">
-                  Username Akun Roblox <span className="label-required">*</span>
-                </label>
+                <div className="field-label-row">
+                  <label htmlFor="roblox-username-input" className="form-input-label">
+                    Username Akun Roblox <span className="label-required">*</span>
+                  </label>
+                  {username.trim().length >= 3 && (
+                    <a
+                      href={`https://www.roblox.com/search/users?keyword=${encodeURIComponent(username.trim())}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-check-roblox"
+                      title="Periksa akun ini di Roblox"
+                    >
+                      <ExternalLink size={12} aria-hidden="true" />
+                      <span>Cek Profil</span>
+                    </a>
+                  )}
+                </div>
                 <div className="input-field-wrap">
                   <User className="input-left-icon" size={18} aria-hidden="true" />
                   <input
@@ -310,6 +402,7 @@ export default function Products() {
 
                     <div className="package-item-pricing">
                       <span className="package-current-price">{formatRupiah(pkg.price)}</span>
+                      <span className="package-unit-rate">Rp {Math.round(pkg.price / pkg.robux)} / R$</span>
                     </div>
 
                     <div
@@ -393,7 +486,7 @@ export default function Products() {
         </div>
 
         {/* Step 4: Summary & WhatsApp CTA */}
-        <div className="summary-card-box" aria-live="polite">
+        <div className="summary-card-box" id="summary-box" aria-live="polite">
           <div className="summary-header-row">
             <ReceiptText size={18} color="#2563eb" aria-hidden="true" />
             <span>Format Rincian Order WhatsApp</span>
@@ -433,24 +526,46 @@ export default function Products() {
           </div>
 
           {/* Tombol Dinamis: Kirim Order jika Ready, atau Tanya Restock jika Habis */}
-          {siteConfig.isOutOfStock ? (
-            <a
-              href={`https://wa.me/${siteConfig.adminWhatsApp}?text=${encodeURIComponent(
-                "Halo Admin WOKSSS STORE, saya mau tanya kapan stok Robux ready / restock lagi ya?"
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-wa-restock"
-            >
-              <MessageCircle size={20} aria-hidden="true" />
-              <span>Tanya Jadwal Restock via WhatsApp</span>
-            </a>
-          ) : (
-            <button type="submit" className="btn-wa-checkout">
-              <MessageCircle size={20} aria-hidden="true" />
-              <span>Kirim Format Order ke WhatsApp</span>
-            </button>
-          )}
+          <div className="summary-actions-wrap">
+            {siteConfig.isOutOfStock ? (
+              <a
+                href={`https://wa.me/${siteConfig.adminWhatsApp}?text=${encodeURIComponent(
+                  "Halo Admin WOKSSS STORE, saya mau tanya kapan stok Robux ready / restock lagi ya?"
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-wa-restock"
+              >
+                <MessageCircle size={20} aria-hidden="true" />
+                <span>Tanya Jadwal Restock via WhatsApp</span>
+              </a>
+            ) : (
+              <>
+                <button type="submit" className="btn-wa-checkout">
+                  <MessageCircle size={20} aria-hidden="true" />
+                  <span>Kirim Format Order ke WhatsApp</span>
+                </button>
+                <button
+                  type="button"
+                  className={`btn-copy-format ${copied ? "is-copied" : ""}`}
+                  onClick={handleCopyFormat}
+                  aria-label="Salin format rincian order ke clipboard"
+                >
+                  {copied ? (
+                    <>
+                      <Check size={18} className="copy-icon-success" aria-hidden="true" />
+                      <span>Format Order Berhasil Disalin!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={18} aria-hidden="true" />
+                      <span>Salin Format Pesanan (Manual)</span>
+                    </>
+                  )}
+                </button>
+              </>
+            )}
+          </div>
 
           <p className="summary-note-text">
             {siteConfig.isOutOfStock
@@ -492,6 +607,23 @@ export default function Products() {
           </div>
         </div>
       )}
+      {/* Sticky Mobile Quick Action Bar */}
+      <div className="mobile-sticky-checkout-bar" aria-hidden="true">
+        <div className="sticky-bar-content">
+          <div className="sticky-bar-info">
+            <span className="sticky-bar-pkg">{selectedPackage.name}</span>
+            <span className="sticky-bar-price">{formatRupiah(selectedPackage.price)}</span>
+          </div>
+          <button
+            type="button"
+            className="btn-sticky-checkout"
+            onClick={handleMobileQuickAction}
+          >
+            <span>Lanjut Pesan</span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
     </section>
   );
 }
